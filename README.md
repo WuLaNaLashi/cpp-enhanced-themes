@@ -1,10 +1,11 @@
-# Nord C++ Enhanced
+# C++ Enhanced Themes
 
-Nord 主题的 C++ 语义增强版。基于官方 [Nord for Visual Studio Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 **只增不改**：UI 与全部 TextMate 规则原样保留，新增语义 token 配色（semanticTokenColors）和少量 C++ TextMate 兜底规则。
+C++ 语义增强主题集合（规划中，当前收录两个底座）。每个主题基于原主题**只增不改**：UI 与全部 TextMate 规则原样保留，新增同一套语义槽位结构（semanticTokenColors）和少量 C++ TextMate 兜底规则——函数声明/成员变量/形参/auto/模板参数/命名空间/宏/枚举成员/运算符各自成槽。
 
-色值全部来自 Nord 官方 16 色 + 6 个 Nord 风格派生间色，无外来色系。
+- **Nord C++ Enhanced** / **Nord C++ Enhanced Italic** — 基于 [Nord for VS Code](https://github.com/nordtheme/visual-studio-code) 0.19.0，色值取 Nord 16 色 + 6 个派生间色；Italic 变体斜体范围抄 Zenrized Osaka（`storage.type` + `keyword.control.flow`）
+- **Visual Assist Dark C++ Enhanced** — 基于 [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0，色值取 VA Dark 自身色系（函数橙 `#ff8000` / 类型金 `#FFD700` / 卡其 `#BDB76B`）；内建类型官方已与关键字天然区分（金 vs 紫），无需额外规则；已补 `semanticHighlighting: true`（原主题缺失该开关，语义高亮整体不生效）
 
-## 语义槽位
+## 语义槽位（以 Nord 为例，VA 同构）
 
 | 槽位 | 颜色 | 来源 |
 |---|---|---|
@@ -22,7 +23,23 @@ Nord 主题的 C++ 语义增强版。基于官方 [Nord for Visual Studio Code](
 | 枚举成员 | `#EBCB8B` nord13 | 官方色 |
 | 运算符 | `#677C96` | 派生 |
 
-另补：`editorInlayHint.parameterForeground/typeForeground`（官方 Nord 0.19 缺这两个键，会导致参数提示回退默认红色）；构造/析构函数用 `class.constructorOrDestructor` 钉回函数蓝（clangd-21 实测把构造函数发成 class 槽）。
+另补（两个主题同构）：`editorInlayHint.parameterForeground/typeForeground`（原主题缺键会导致参数提示回退默认红色）；构造/析构函数用 `class.constructorOrDestructor` 钉回函数色（clangd-21 实测把构造函数发成 class 槽）。
+
+### Visual Assist Dark 变体的槽位值
+
+| 槽位 | 颜色 | 说明 |
+|---|---|---|
+| 函数调用点 | `#FF8000` | 官方橙，不变 |
+| 函数/方法声明定义点 | `#E9A969` | 派生（橙+白） |
+| 成员变量 | `#9A955A` | 派生（卡其加深） |
+| 形参 | `#C9C9A7` | 派生（卡其提灰） |
+| 局部变量 | `#BDB76B` | 官方卡其，不变 |
+| auto / 类 / 枚举类型 | `#FFD700` | 官方金，语义钉色 |
+| 模板参数 | `#C4B03E` | 派生（金降饱和） |
+| 命名空间 | `#8A8A8A` | 官方 section 灰 |
+| 宏 | `#BD63C5` | 预处理紫（VS 传统） |
+| 枚举成员 | `#9CDCFE` | 官方 css 段浅蓝 |
+| 运算符 | `#687687` | 官方 js 段灰 |
 
 ## 安装
 
