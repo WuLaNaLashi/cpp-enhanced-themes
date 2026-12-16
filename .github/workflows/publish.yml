@@ -1,0 +1,27 @@
+name: Publish
+# 推送 v* tag 自动发布到 VS Code 市场（Trusted Publishing，无 PAT）
+# 前置：publisher HX 的管理页里创建 Trusted Publishing policy：
+#   owner=WuLaNaLashi repo=cpp-enhanced-themes workflow=publish.yml
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 版本号以 tag 为准（v0.2.1 → 发布 0.2.1），避免 tag 与 package.json 漂移
+      - name: Sync version from tag
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          node -e "const fs=require('fs');const j=JSON.parse(fs.readFileSync('package.json','utf8'));j.version='$V';fs.writeFileSync('package.json',JSON.stringify(j,null,2)+'\n')"
+          echo "publishing version $V"
+      - name: Publish to Marketplace
+        run: npx --yes @vscode/vsce publish --oidc
