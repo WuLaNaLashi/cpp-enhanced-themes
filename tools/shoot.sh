@@ -25,6 +25,7 @@ ls "$W/ext"
 cp -r ~/.vscode/extensions/llvm-vs-code-extensions.vscode-clangd-0.6.0 "$W/ext/" 2>/dev/null || true
 cp -r ~/.vscode/extensions/arcticicestudio.nord-visual-studio-code-0.19.0 "$W/ext/" 2>/dev/null || true
 cp -r ~/.vscode/extensions/septag.visual-assist-dark-1.0.0 "$W/ext/" 2>/dev/null || true
+cp -r ~/.vscode/extensions/sherloach.solarized-osaka-0.1.1 "$W/ext/" 2>/dev/null || true
 python3 - "$W/ext" <<'PY'
 import json, sys
 from pathlib import Path
@@ -60,8 +61,8 @@ sleep 2
 cd "$W/shooter" && npm init -y >/dev/null 2>&1 && npm i playwright-core --no-audit --no-fund >/dev/null 2>&1
 export PWCORE="$W/shooter/node_modules"
 
-shoot() {  # $1=主题标签  $2=输出文件  $3=调试端口  $4=kIdle 期望色（rgb() 形式，clangd 生效断言）
-  local THEME="$1" OUT="$2" PORT="$3" KIDLE="$4"
+shoot() {  # $1=主题标签  $2=输出文件  $3=调试端口  $4=探针标识符期望色  $5=探针标识符
+  local THEME="$1" OUT="$2" PORT="$3" KIDLE="$4" PROBE="${5:-Idle}"
   # 上一实例必须死透再起（端口/单例锁都会打架）
   pkill -f "$W/profile" 2>/dev/null || true
   for i in $(seq 1 20); do pgrep -f "$W/profile" >/dev/null || break; sleep 1; done
@@ -92,15 +93,17 @@ EOF
     --remote-debugging-port=$PORT "$W/ws" "$W/ws/sample.cpp" >/dev/null 2>&1 &
   sleep 10
   NODE_PATH="$W/shooter/node_modules" node "$ROOT/tools/cdp-shot.js" \
-    "http://127.0.0.1:$PORT" "$OUT" 15000 "$KIDLE"
+    "http://127.0.0.1:$PORT" "$OUT" 15000 "$KIDLE" "$PROBE"
   sleep 2
 }
 
 echo '== 3. 四次截图 =='
-shoot "Nord"                             "$W/shot-nord-orig.png" 9222 ''
-shoot "Nord C++ Enhanced"                "$W/shot-nord-enh.png"  9223 'rgb(235, 203, 139)'
-shoot "Visual Assist Dark Theme"         "$W/shot-va-orig.png"   9224 ''
-shoot "Visual Assist Dark C++ Enhanced"  "$W/shot-va-enh.png"    9225 'rgb(156, 220, 254)'
+shoot "Nord"                             "$W/shot-nord-orig.png" 9222 '' Idle
+shoot "Nord C++ Enhanced"                "$W/shot-nord-enh.png"  9223 'rgb(235, 203, 139)' Idle
+shoot "Visual Assist Dark Theme"         "$W/shot-va-orig.png"   9224 '' Idle
+shoot "Visual Assist Dark C++ Enhanced"  "$W/shot-va-enh.png"    9225 'rgb(156, 220, 254)' Idle
+shoot "Solarized Osaka"                  "$W/shot-sol-orig.png"  9226 'rgb(133, 153, 0)' Idle
+shoot "Solarized-Enhanced"               "$W/shot-sol-enh.png"   9227 'rgb(88, 110, 117)' example
 
 kill $XVFB_PID 2>/dev/null || true
 rm -f /tmp/.X"$DISPLAY_NUM"-lock 2>/dev/null || true
@@ -108,5 +111,6 @@ rm -f /tmp/.X"$DISPLAY_NUM"-lock 2>/dev/null || true
 echo '== 4. 并排合成 =='
 convert "$W/shot-nord-orig.png" "$W/shot-nord-enh.png" -resize x800 +append "$ROOT/docs/images/compare-nord.png"
 convert "$W/shot-va-orig.png"   "$W/shot-va-enh.png"   -resize x800 +append "$ROOT/docs/images/compare-va-dark.png"
+convert "$W/shot-sol-orig.png"  "$W/shot-sol-enh.png"  -resize x800 +append "$ROOT/docs/images/compare-solarized.png"
 ls -la "$ROOT/docs/images/"
 echo DONE

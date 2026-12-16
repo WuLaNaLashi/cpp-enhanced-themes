@@ -6,3 +6,4 @@
 |---|---|---|
 | `nord-0.19.0.json` | https://github.com/nordtheme/visual-studio-code （develop 分支 themes/nord-color-theme.json） | 0.19.0（2021-09-25，最后 release） |
 | `visual-assist-dark-1.0.0.json` | https://github.com/septag/vscode-visual-assist-dark | 1.0.0 |
+| `solarized-osaka-0.1.1.json` | https://github.com/sherloach/solarized-osaka | 0.1.1 |

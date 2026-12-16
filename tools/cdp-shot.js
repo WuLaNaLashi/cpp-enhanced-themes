@@ -53,19 +53,20 @@ async function waitReady(url, ms) {
 
   // clangd 生效验证：读取枚举成员 Idle 的计算色。增强版断言专属槽位色
   // （Nord #EBCB8B / VA #9CDCFE，色板确定值）；原版只记录实际色供对照
-  const probe = await page.evaluate(() => {
+  const probeId = process.argv[6] || 'Idle';
+  const probe = await page.evaluate(id => {
     const spans = [...document.querySelectorAll('.view-lines span')];
     const colors = spans
-      .filter(s => s.textContent.trim() === 'Idle')
+      .filter(s => s.textContent.trim() === id)
       .map(s => getComputedStyle(s).color);
     const sb = document.querySelector('.statusbar');
     return { colors, clangd: sb ? sb.textContent.includes('clangd') : false };
-  });
-  console.log('Idle 实际色:', JSON.stringify(probe.colors), '| 状态栏含 clangd:', probe.clangd);
+  }, probeId);
+  console.log(`${probeId} 实际色:`, JSON.stringify(probe.colors), '| 状态栏含 clangd:', probe.clangd);
   const want = process.argv[5];
   if (want) {
     if (!probe.colors.some(c => c === want)) {
-      throw new Error(`语义色验证失败：Idle 期望 ${want}，实际 ${JSON.stringify(probe.colors)}——clangd 未生效或主题未应用，截图作废`);
+      throw new Error(`语义色验证失败：${probeId} 期望 ${want}，实际 ${JSON.stringify(probe.colors)}——clangd 未生效或主题未应用，截图作废`);
     }
     console.log('语义色验证 PASS:', want);
   }

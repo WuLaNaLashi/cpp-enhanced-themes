@@ -18,6 +18,10 @@
 
 ![VA Dark 原版 vs 增强](docs/images/compare-va-dark.png)
 
+**Solarized-Enhanced**
+
+![Solarized Osaka 原版 vs 增强](docs/images/compare-solarized.png)
+
 ## 设计原则
 
 - **语义优先**：颜色表达代码角色，不追求 token 类型的穷举区分
@@ -61,6 +65,7 @@
 |---|---|---|
 | Nord C++ Enhanced / **Italic** 变体 | [Nord for VS Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 | [docs/nord.md](docs/nord.md) |
 | Visual Assist Dark C++ Enhanced | [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0 | [docs/visual-assist-dark.md](docs/visual-assist-dark.md) |
+| Solarized-Enhanced | [Solarized Osaka](https://github.com/sherloach/solarized-osaka) 0.1.1 | [docs/solarized-osaka.md](docs/solarized-osaka.md) |
 
 主题文件由 `tools/build.py` 从底座源文件（`sources/`）与色板（`tools/palettes/`）生成，不手工编辑；接入新底座的流程见 [`docs/adding-a-theme.md`](docs/adding-a-theme.md)。
 

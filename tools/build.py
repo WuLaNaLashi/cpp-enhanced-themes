@@ -12,8 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def load_jsonc(path: Path):
     s = path.read_text()
-    s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)  # 主题 JSON 允许 /* */ 注释
-    return json.loads(s)
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)      # 块注释
+        s = re.sub(r'(?<!:)//[^\n]*', '', s)             # 行注释（lookbehind 保护 https://）
+        return json.loads(s)
 
 
 def main() -> int:

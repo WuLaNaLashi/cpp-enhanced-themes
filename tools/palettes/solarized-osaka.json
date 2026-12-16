@@ -1,0 +1,38 @@
+{
+  "base": "solarized-osaka-0.1.1.json",
+  "slots": {
+    "class.constructorOrDestructor": "#268BD2",
+    "property": "#268BD2",
+    "property.readonly": "#1E74A8",
+    "parameter": "#CB4B16",
+    "parameter.usedAsMutableReference": "#D33E27",
+    "type.deduced": "#B58900",
+    "type": "#B58900",
+    "typeParameter": "#6C71C4",
+    "concept": "#6C71C4",
+    "enum": "#B58900",
+    "namespace": "#586E75",
+    "macro": "#D33682",
+    "enumMember": "#859900",
+    "operator": "#586E75",
+    "variable.readonly": "#899597",
+    "*.deprecated": { "foreground": "#586E75", "strikethrough": true }
+  },
+  "colorsExtra": {
+    "editorInlayHint.parameterForeground": "#586E75",
+    "editorInlayHint.typeForeground": "#586E75"
+  },
+  "textMateExtra": [
+    {
+      "name": "Operators Dimmed (Enhanced)",
+      "scope": "keyword.operator",
+      "settings": { "foreground": "#586E75" }
+    }
+  ],
+  "outputs": [
+    {
+      "file": "themes/solarized-enhanced-color-theme.json",
+      "themeName": "Solarized-Enhanced"
+    }
+  ]
+}
