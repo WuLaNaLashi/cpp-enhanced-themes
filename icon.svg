@@ -1,11 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- 底：Nord 夜色 -->
-  <rect width="128" height="128" rx="22" fill="#2E3440"/>
-  <!-- C：250° 弧，Nord 霜青 nord8 -->
-  <path d="M 62 41 A 28 28 0 1 0 62 87" fill="none" stroke="#88C0D0" stroke-width="13" stroke-linecap="round"/>
-  <!-- ++：VA 类型金，竖排右侧（VS C++ 图标排法） -->
-  <g stroke="#FFD700" stroke-width="9.5" stroke-linecap="round">
-    <path d="M 85 46 h 22 M 96 35 v 22"/>
-    <path d="M 85 82 h 22 M 96 71 v 22"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="C++ theme icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18346f"/>
+      <stop offset="0.55" stop-color="#07132f"/>
+      <stop offset="1" stop-color="#10285c"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cbdcff"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="128" height="128" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="128" height="128" fill="url(#bg)"/>
+    <path d="M0 94 L94 0 H128 V34 L34 128 H0Z" fill="#244987" opacity=".18"/>
+    <path d="M67.5 39.5 A27 27 0 1 0 67.5 88.5" fill="none" stroke="url(#mark)" stroke-width="11" stroke-linecap="butt"/>
+    <g fill="#f5f8ff">
+      <rect x="75" y="54" width="8" height="23" rx="1.2"/>
+      <rect x="67.5" y="61.5" width="23" height="8" rx="1.2"/>
+      <rect x="100" y="54" width="8" height="23" rx="1.2"/>
+      <rect x="92.5" y="61.5" width="23" height="8" rx="1.2"/>
+    </g>
   </g>
 </svg>
