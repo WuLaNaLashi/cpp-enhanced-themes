@@ -507,6 +507,13 @@
         "namespace": "#8A8A8A",
         "macro": "#BD63C5",
         "enumMember": "#9CDCFE",
-        "operator": "#687687"
+        "operator": "#687687",
+        "variable.readonly": "#A49E5C",
+        "property.readonly": "#877E4D",
+        "*.deprecated": {
+            "foreground": "#808080",
+            "strikethrough": true
+        },
+        "parameter.usedAsMutableReference": "#C5A5B1"
     }
 }

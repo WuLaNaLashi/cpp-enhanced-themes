@@ -85,6 +85,33 @@
       "family": "行为",
       "level": 3,
       "basis": "operator（:: . -> 标点不发 token，由 TextMate keyword.operator 兜底弱化）"
+    },
+    {
+      "key": "variable.readonly",
+      "family": "数据",
+      "level": 2,
+      "basis": "variable + readonly（const 局部/constexpr）",
+      "note": "同色相明度降档；enumMember 走自身规则不受影响"
+    },
+    {
+      "key": "property.readonly",
+      "family": "数据",
+      "level": 2,
+      "basis": "property + readonly（const 成员）"
+    },
+    {
+      "key": "*.deprecated",
+      "family": "特殊",
+      "level": 1,
+      "basis": "任意 token + deprecated 修饰符（[[deprecated]]）",
+      "note": "统一灰化+删除线，故意不保留原类型色"
+    },
+    {
+      "key": "parameter.usedAsMutableReference",
+      "family": "数据",
+      "level": 2,
+      "basis": "parameter + usedAsMutableReference（形参被按非 const 引用转发）",
+      "note": "偏暖变体——副作用安全信号"
     }
   ],
   "unstyled": [
@@ -124,21 +151,5 @@
       "reason": "拒绝：std 类型暗化与 namespace 灰化重复，纯噪音"
     }
   ],
-  "pending": [
-    {
-      "key": "variable.readonly / property.readonly",
-      "proposal": "const 值同色相明度降档",
-      "status": "待预览审批"
-    },
-    {
-      "key": "*.deprecated",
-      "proposal": "灰化 + 删除线（仅删线不改色会丢失类型色，故灰化到主题弱化色）",
-      "status": "待预览审批"
-    },
-    {
-      "key": "parameter.usedAsMutableReference",
-      "proposal": "偏暖变体色——该函数可能修改实参的安全信号",
-      "status": "待预览审批"
-    }
-  ]
+  "pending": []
 }

@@ -36,9 +36,19 @@ def main() -> int:
             d.setdefault('semanticTokenColors', {}).update(p['slots'])
             d.setdefault('colors', {}).update(p.get('colorsExtra', {}))
             d['tokenColors'] = d.get('tokenColors', []) + p.get('textMateExtra', []) + out.get('tokenExtra', [])
-            # 校验：语义规则值必须是合法 hex 色；斜体附加规则不得带 foreground（避免压平类型色）
+            # 校验：语义规则值 = hex 色字符串，或 {foreground?, 删除线/斜体等样式} 对象；
+            # 斜体附加规则不得带 foreground（避免压平类型色）
+            def bad_color(v):
+                if isinstance(v, str):
+                    return not re.fullmatch(r'#[0-9A-Fa-f]{6}', v)
+                if isinstance(v, dict):
+                    f = v.get('foreground')
+                    ok_keys = all(k in ('foreground', 'bold', 'italic', 'underline', 'strikethrough') for k in v)
+                    ok_hex = f is None or bool(re.fullmatch(r'#[0-9A-Fa-f]{6}', f))
+                    return not (ok_keys and ok_hex)
+                return True
             for k, v in d['semanticTokenColors'].items():
-                if not re.fullmatch(r'#[0-9A-Fa-f]{6}', v):
+                if bad_color(v):
                     errors.append(f"{out['themeName']}: {k} 非法色值 {v}")
             for r in out.get('tokenExtra', []):
                 if 'foreground' in r.get('settings', {}):

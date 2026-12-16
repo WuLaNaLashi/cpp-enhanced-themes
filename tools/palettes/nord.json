@@ -14,7 +14,11 @@
     "namespace": "#5E81AC",
     "macro": "#D08770",
     "enumMember": "#EBCB8B",
-    "operator": "#677C96"
+    "operator": "#677C96",
+    "variable.readonly": "#B9BEC7",
+    "property.readonly": "#A1ACBC",
+    "*.deprecated": { "foreground": "#616E88", "strikethrough": true },
+    "parameter.usedAsMutableReference": "#B4A3A8"
   },
   "colorsExtra": {
     "editorInlayHint.parameterForeground": "#A2B5CD",

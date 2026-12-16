@@ -26,6 +26,10 @@
 | 运算符 | `#687687` | 官方 js 段灰 |
 | 内建类型关键字 | 不修改 | 官方已与关键字天然区分（storage.type 金 vs keyword 紫） |
 
+## 预览
+
+全槽位原版 vs 增强对比页：[`compare-va-dark.html`](compare-va-dark.html)。 |
+
 ## 与 Nord 变体的结构差异
 
 - **内建类型**：VA 官方已区分类型与关键字，无需 TextMate 规则；Nord 版则需要

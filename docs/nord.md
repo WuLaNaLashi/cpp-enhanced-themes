@@ -36,4 +36,4 @@
 
 ## 预览
 
-原版 vs 增强版并排对比页见 [`preview-v1.html`](preview-v1.html)。
+全槽位原版 vs 增强对比页：[`compare-nord.html`](compare-nord.html)（v1 审批历史页：[`preview-v1.html`](preview-v1.html)）。
