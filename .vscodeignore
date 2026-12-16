@@ -1,0 +1,7 @@
+# vsce 拒绝发布含 SVG 的扩展（安全限制），SVG 源文件只留在仓库
+icon.svg
+# dev 文件不进运行时包
+docs/
+.vscodeignore
+.gitignore
+*.vsix
