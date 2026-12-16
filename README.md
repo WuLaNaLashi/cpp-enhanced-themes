@@ -8,14 +8,15 @@
 
 ## 效果展示
 
-每个收录主题提供「原版 vs 增强」的全槽位交互对比页（同一段 C++ 代码并排渲染，虚线下划线标出所有改动槽位）：
+同一份 C++ 样例（[`docs/acceptance.cpp`](docs/acceptance.cpp)），左：原版主题，右：C++ Enhanced。VS Code + clangd-21 真实渲染，自动截图。
 
-| 底座 | 交互对比页 |
-|---|---|
-| Nord | [docs/compare-nord.html](docs/compare-nord.html) |
-| Visual Assist Dark | [docs/compare-va-dark.html](docs/compare-va-dark.html) |
+**Nord C++ Enhanced**
 
-页内颜色为设计映射示意；真机渲染以 VS Code + clangd 实测为准。
+![Nord 原版 vs 增强](docs/images/compare-nord.png)
+
+**Visual Assist Dark C++ Enhanced**
+
+![VA Dark 原版 vs 增强](docs/images/compare-va-dark.png)
 
 ## 设计原则
 
@@ -33,7 +34,6 @@
 
 | 语法特征 | 语义槽位 | 区分意义 |
 |---|---|---|
-| 函数/方法的声明与定义点 | `function.declaration` `method.declaration` | 实现 vs 调用，一眼定位 |
 | 构造/析构函数 | `class.constructorOrDestructor` | 保持函数色（clangd 将其归入 class 槽，不修会与类名撞色） |
 | 成员变量 | `property` | `this->x` 的属性感，与局部变量分离 |
 | 函数形参 | `parameter` | 签名与函数体之间可追踪 |

@@ -2,8 +2,6 @@
   "base": "visual-assist-dark-1.0.0.json",
   "semanticHighlighting": true,
   "slots": {
-    "function.declaration": "#E9A969",
-    "method.declaration": "#E9A969",
     "class.constructorOrDestructor": "#FF8000",
     "property": "#9A955A",
     "parameter": "#C9C9A7",

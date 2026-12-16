@@ -1,40 +1,51 @@
-// 验收样例 —— 行尾 `// expect:` 注明 clangd 应发出的语义 token 类型(+修饰符)
-// 核对命令：python3 tools/verify.py
-// 槽位规范：tools/slots.json（styled = 需着色；unstyled = 有意不设色）
-namespace farm {                                    // expect: namespace
-class Barn {                                        // expect: class
+#include <string>
+#include <vector>
+
+#define MAX_COUNT 8                                 // expect: macro+declaration
+
+namespace example {                                 // expect: namespace
+
+enum class Mode { Idle, Active };                   // expect: enum
+struct Point { int x = 0; int y = 0; };             // expect: class
+
+class Base {                                        // expect: class
 public:
-    Barn();                                         // expect: class+constructorOrDestructor
-    void tick(int n);                               // expect: method+declaration
-    static Barn* make();                            // expect: function+static
+    virtual ~Base() = default;                      // expect: class+constructorOrDestructor
+    virtual void run(int speed) = 0;                // expect: method+declaration
 private:
-    int id_;                                        // expect: property
+    int size_ = 0;                                  // expect: property
     const double ratio_ = 0.5;                      // expect: property+readonly
-    static int live_;                               // expect: variable+static
+    static int live_count;                          // expect: variable+static
 };
 
-enum class State { kIdle, kRun };                   // expect: enum
+class Widget : public Base {                        // expect: class
+public:
+    void run(int speed) override;                   // expect: method+declaration
+    static Widget* make();                          // expect: function+static
+    [[deprecated]] void legacy();                   // expect: method+deprecated
+};
+
+void Widget::run(int speed) { }                     // expect: method+declaration
+Widget* Widget::make() { return nullptr; }          // expect: function+static
+template <typename T> T pick(T a, T b) { return a; }  // expect: typeParameter
+void sink(std::vector<int>& data);                  // expect: parameter
+const int kMax = MAX_COUNT;                         // expect: macro
+
+void process(const std::string& name, std::vector<int>& out) {
+    Widget w;                                       // expect: class
+    Mode m = Mode::Idle;                            // expect: enumMember
+    auto value = pick(1, 2);                        // expect: type+deduced
+    sink(out);                                      // expect: parameter+usedAsMutableReference
+    for (int i = 0; i < kMax; ++i) { out.push_back(i); }  // expect: variable+readonly
 }
 
-void farm::Barn::tick(int n) { }                    // expect: method+declaration
-farm::Barn* barn();                                 // expect: function+declaration
+}  // namespace example
 
-int main() {
-    int local = 0;                                  // expect: variable
-    const int kLimit = local;                       // expect: variable+readonly
-    auto answer = 40 + 2;                           // expect: type+deduced
-    // 注意：clangd-21 对「auto x = 指针返回的函数调用」不发 type+deduced token（实测），
-    // 此类 auto 回退 TextMate 关键字色，属上游间歇行为而非配色缺口
-    using Size = int;                               // expect: type
-    Size s = 2;                                     // expect: type
-    farm::State st = farm::State::kIdle;            // expect: namespace
-    bool running = st == farm::State::kRun;         // expect: enumMember
-    (void)gw; (void)s; (void)kLimit; (void)running;
-    return 0;
+using Size = int;                                   // expect: type
+
+int main() {                                        // expect: function
+    std::vector<int> v;                             // expect: namespace
+    Size s = example::kMax;                         // expect: variable+readonly
+    example::process("demo", v);                    // expect: function
+    return s;
 }
-
-#define CAP 8                                       // expect: macro+declaration
-int buf[CAP];                                       // expect: macro
-
-template <typename T>                               // expect: typeParameter
-T pick(T a, T b) { return a; }

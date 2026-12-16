@@ -1,19 +1,6 @@
 {
   "styled": [
     {
-      "key": "function.declaration",
-      "family": "行为",
-      "level": 1,
-      "basis": "function/method + declaration 修饰符",
-      "note": "定义点同时带 declaration+definition，与声明不可拆分"
-    },
-    {
-      "key": "method.declaration",
-      "family": "行为",
-      "level": 1,
-      "basis": "method + declaration 修饰符"
-    },
-    {
       "key": "class.constructorOrDestructor",
       "family": "行为",
       "level": 1,
@@ -115,6 +102,11 @@
     }
   ],
   "unstyled": [
+    {
+      "key": "function.declaration / method.declaration",
+      "family": "行为",
+      "reason": "2026-12-16 评审砍掉：声明的语法形状（返回类型+名字+参数）已可见，配色无增量信息；头文件全声明场景区分度归零；函数色应保持稳定身份"
+    },
     {
       "key": "variable",
       "family": "数据",

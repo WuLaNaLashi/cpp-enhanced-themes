@@ -494,8 +494,6 @@
     "name": "Visual Assist Dark C++ Enhanced",
     "semanticHighlighting": true,
     "semanticTokenColors": {
-        "function.declaration": "#E9A969",
-        "method.declaration": "#E9A969",
         "class.constructorOrDestructor": "#FF8000",
         "property": "#9A955A",
         "parameter": "#C9C9A7",

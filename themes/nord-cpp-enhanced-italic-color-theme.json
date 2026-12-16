@@ -1415,8 +1415,6 @@
         }
     ],
     "semanticTokenColors": {
-        "function.declaration": "#BAD7E2",
-        "method.declaration": "#BAD7E2",
         "class.constructorOrDestructor": "#88C0D0",
         "property": "#BAC8DB",
         "parameter": "#A2B5CD",

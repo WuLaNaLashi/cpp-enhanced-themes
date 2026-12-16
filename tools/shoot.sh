@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# 自动截图：在 Xvfb 虚拟显示中启动隔离 VS Code 实例，对每个主题截取真实渲染
+# 产出：docs/images/compare-nord.png / compare-va-dark.png（原版 | 增强 并排）
+# 前置：tools/build.py 已构建主题；根目录有 cpp-enhanced-themes-*.vsix；npm 可联网
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+W=/tmp/cppet-shoot
+DISPLAY_NUM=99
+PORT=9222
+
+rm -rf "$W"
+mkdir -p "$W/profile/User" "$W/ext" "$W/ws" "$W/shooter" "$ROOT/docs/images"
+# 清残留：旧 Xvfb/锁文件会让新显示起不来
+pkill -f "Xvfb :$DISPLAY_NUM" 2>/dev/null || true
+rm -f /tmp/.X"$DISPLAY_NUM"-lock /tmp/.X11-unix/X"$DISPLAY_NUM" 2>/dev/null || true
+sleep 1
+sed -E 's@//.*$@@; s@[[:space:]]+$@@' "$ROOT/docs/acceptance.cpp" | head -60 > "$W/ws/sample.cpp"
+
+VSIX=$(ls "$ROOT"/cpp-enhanced-themes-*.vsix | head -1)
+CODE=$(which code)
+
+echo '== 1. 隔离实例装扩展（我们的 vsix 走正规注册，其余手拷+登记）=='
+"$CODE" --user-data-dir="$W/profile" --extensions-dir="$W/ext" --install-extension="$VSIX"
+ls "$W/ext"
+cp -r ~/.vscode/extensions/llvm-vs-code-extensions.vscode-clangd-0.6.0 "$W/ext/" 2>/dev/null || true
+cp -r ~/.vscode/extensions/arcticicestudio.nord-visual-studio-code-0.19.0 "$W/ext/" 2>/dev/null || true
+cp -r ~/.vscode/extensions/septag.visual-assist-dark-1.0.0 "$W/ext/" 2>/dev/null || true
+python3 - "$W/ext" <<'PY'
+import json, sys
+from pathlib import Path
+ext = Path(sys.argv[1])
+reg_path = ext / 'extensions.json'
+reg = json.loads(reg_path.read_text()) if reg_path.exists() else []
+have = {e['identifier']['id'].lower() for e in reg}
+for d in ext.iterdir():
+    if not d.is_dir() or d.name.startswith('.'):
+        continue
+    pj = d / 'package.json'
+    if not pj.exists():
+        continue
+    m = json.loads(pj.read_text(), strict=False)
+    eid = m.get('publisher', '') + '.' + m['name']
+    if eid.lower() in have:
+        continue
+    reg.append({
+        'identifier': {'id': eid},
+        'version': m.get('version', '0.0.0'),
+        'location': {'$mid': 1, 'path': str(d.resolve()), 'scheme': 'file'},
+        'relativeLocation': d.name,
+    })
+    have.add(eid)
+reg_path.write_text(json.dumps(reg))
+print(f'{len(reg)} 个扩展已登记')
+PY
+
+echo '== 2. 启动 Xvfb + 安装 playwright-core =='
+Xvfb :$DISPLAY_NUM -screen 0 1920x1200x24 &
+XVFB_PID=$!
+sleep 2
+cd "$W/shooter" && npm init -y >/dev/null 2>&1 && npm i playwright-core --no-audit --no-fund >/dev/null 2>&1
+export PWCORE="$W/shooter/node_modules"
+
+shoot() {  # $1=主题标签  $2=输出文件  $3=调试端口  $4=kIdle 期望色（rgb() 形式，clangd 生效断言）
+  local THEME="$1" OUT="$2" PORT="$3" KIDLE="$4"
+  # 上一实例必须死透再起（端口/单例锁都会打架）
+  pkill -f "$W/profile" 2>/dev/null || true
+  for i in $(seq 1 20); do pgrep -f "$W/profile" >/dev/null || break; sleep 1; done
+  pkill -9 -f "$W/profile" 2>/dev/null || true
+  sleep 2
+  cat > "$W/profile/User/settings.json" <<EOF
+{
+  "workbench.colorTheme": "$THEME",
+  "workbench.startupEditor": "none",
+  "window.newWindowDimensions": "maximized",
+  "update.mode": "none",
+  "extensions.autoUpdate": false,
+  "extensions.autoCheckUpdates": false,
+  "telemetry.telemetryLevel": "off",
+  "editor.fontFamily": "'Cascadia Mono', 'Cascadia Code', monospace",
+  "editor.fontSize": 13,
+  "editor.lineHeight": 1.45,
+  "editor.minimap.enabled": false,
+  "chat.disableAIFeatures": true,
+  "chat.commandCenter.enabled": false,
+  "editor.semanticHighlighting.enabled": "configuredByTheme",
+  "clangd.path": "/usr/bin/clangd-21"
+}
+EOF
+  # 后台启动：新 profile 下 code 主进程会前台驻留，必须显式 &，否则整个脚本卡死在启动行
+  DISPLAY=:$DISPLAY_NUM "$CODE" --user-data-dir="$W/profile" --extensions-dir="$W/ext" \
+    --disable-workspace-trust --disable-gpu --new-window \
+    --remote-debugging-port=$PORT "$W/ws" "$W/ws/sample.cpp" >/dev/null 2>&1 &
+  sleep 10
+  NODE_PATH="$W/shooter/node_modules" node "$ROOT/tools/cdp-shot.js" \
+    "http://127.0.0.1:$PORT" "$OUT" 15000 "$KIDLE"
+  sleep 2
+}
+
+echo '== 3. 四次截图 =='
+shoot "Nord"                             "$W/shot-nord-orig.png" 9222 ''
+shoot "Nord C++ Enhanced"                "$W/shot-nord-enh.png"  9223 'rgb(235, 203, 139)'
+shoot "Visual Assist Dark Theme"         "$W/shot-va-orig.png"   9224 ''
+shoot "Visual Assist Dark C++ Enhanced"  "$W/shot-va-enh.png"    9225 'rgb(156, 220, 254)'
+
+kill $XVFB_PID 2>/dev/null || true
+rm -f /tmp/.X"$DISPLAY_NUM"-lock 2>/dev/null || true
+
+echo '== 4. 并排合成 =='
+convert "$W/shot-nord-orig.png" "$W/shot-nord-enh.png" -resize x800 +append "$ROOT/docs/images/compare-nord.png"
+convert "$W/shot-va-orig.png"   "$W/shot-va-enh.png"   -resize x800 +append "$ROOT/docs/images/compare-va-dark.png"
+ls -la "$ROOT/docs/images/"
+echo DONE
