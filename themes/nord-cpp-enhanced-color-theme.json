@@ -1407,11 +1407,13 @@
         "property": "#BAC8DB",
         "parameter": "#A2B5CD",
         "type.deduced": "#8FBCBB",
+        "type": "#8FBCBB",
         "typeParameter": "#7FA8A4",
+        "concept": "#8FBCBB",
+        "enum": "#8FBCBB",
         "namespace": "#5E81AC",
         "macro": "#D08770",
         "enumMember": "#EBCB8B",
-        "enum": "#8FBCBB",
         "operator": "#677C96"
     }
 }

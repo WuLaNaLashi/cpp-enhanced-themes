@@ -1,6 +1,6 @@
 # Visual Assist Dark C++ Enhanced
 
-基于 [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0 修改，只增不改：UI 配色与全部 TextMate 规则原样保留。
+基于 [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0 修改：保留原版全部 UI 与 TextMate 配置，仅叠加 C++ 语义增强层（含补 `semanticHighlighting` 开关）。
 
 色值约束：全部取自 VA Dark 自身色系（函数橙 `#FF8000`、类型金 `#FFD700`、正文卡其 `#BDB76B`），派生色为家族内插值。
 
@@ -18,6 +18,7 @@
 | 形参 | `#C9C9A7` | 派生（卡其提灰） |
 | 局部变量 | `#BDB76B` | 官方卡其，不变 |
 | auto / 类 / 枚举类型名 | `#FFD700` | 官方金，语义钉色 |
+| typedef/using 别名 / concept | `#FFD700` | 官方金 |
 | 模板参数 | `#C4B03E` | 派生（金降饱和） |
 | 命名空间 | `#8A8A8A` | 官方 section 灰 |
 | 宏 | `#BD63C5` | 预处理紫（VS 传统，宏与指令同族） |

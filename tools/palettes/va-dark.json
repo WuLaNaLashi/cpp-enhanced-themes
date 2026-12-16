@@ -1,0 +1,42 @@
+{
+  "base": "visual-assist-dark-1.0.0.json",
+  "semanticHighlighting": true,
+  "slots": {
+    "function.declaration": "#E9A969",
+    "method.declaration": "#E9A969",
+    "class.constructorOrDestructor": "#FF8000",
+    "property": "#9A955A",
+    "parameter": "#C9C9A7",
+    "type.deduced": "#FFD700",
+    "type": "#FFD700",
+    "typeParameter": "#C4B03E",
+    "concept": "#FFD700",
+    "enum": "#FFD700",
+    "namespace": "#8A8A8A",
+    "macro": "#BD63C5",
+    "enumMember": "#9CDCFE",
+    "operator": "#687687"
+  },
+  "colorsExtra": {
+    "editorInlayHint.parameterForeground": "#C9C9A7",
+    "editorInlayHint.typeForeground": "#FFD700"
+  },
+  "textMateExtra": [
+    {
+      "name": "Operators Dimmed (Enhanced)",
+      "scope": [
+        "keyword.operator",
+        "keyword.operator.comparison",
+        "keyword.operator.assignment",
+        "keyword.operator.arithmetic"
+      ],
+      "settings": { "foreground": "#687687" }
+    }
+  ],
+  "outputs": [
+    {
+      "file": "themes/visual-assist-dark-cpp-enhanced-color-theme.json",
+      "themeName": "Visual Assist Dark C++ Enhanced"
+    }
+  ]
+}

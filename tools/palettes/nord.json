@@ -1,0 +1,62 @@
+{
+  "base": "nord-0.19.0.json",
+  "slots": {
+    "function.declaration": "#BAD7E2",
+    "method.declaration": "#BAD7E2",
+    "class.constructorOrDestructor": "#88C0D0",
+    "property": "#BAC8DB",
+    "parameter": "#A2B5CD",
+    "type.deduced": "#8FBCBB",
+    "type": "#8FBCBB",
+    "typeParameter": "#7FA8A4",
+    "concept": "#8FBCBB",
+    "enum": "#8FBCBB",
+    "namespace": "#5E81AC",
+    "macro": "#D08770",
+    "enumMember": "#EBCB8B",
+    "operator": "#677C96"
+  },
+  "colorsExtra": {
+    "editorInlayHint.parameterForeground": "#A2B5CD",
+    "editorInlayHint.typeForeground": "#8FBCBB"
+  },
+  "textMateExtra": [
+    {
+      "name": "[C/C++] Built-in Primitive Types (Enhanced)",
+      "scope": [
+        "source.cpp storage.type.built-in.primitive.cpp",
+        "source.cpp storage.type.primitive.cpp",
+        "source.c storage.type.built-in.primitive.cpp",
+        "source.c storage.type.primitive.cpp"
+      ],
+      "settings": { "foreground": "#6F91B6" }
+    },
+    {
+      "name": "Operators Dimmed (Enhanced)",
+      "scope": "keyword.operator",
+      "settings": { "foreground": "#677C96" }
+    }
+  ],
+  "outputs": [
+    {
+      "file": "themes/nord-cpp-enhanced-color-theme.json",
+      "themeName": "Nord C++ Enhanced"
+    },
+    {
+      "file": "themes/nord-cpp-enhanced-italic-color-theme.json",
+      "themeName": "Nord C++ Enhanced Italic",
+      "tokenExtra": [
+        {
+          "name": "Italic Control Flow (ref: Zenrized Osaka)",
+          "scope": "keyword.control.flow",
+          "settings": { "fontStyle": "italic" }
+        },
+        {
+          "name": "Italic Storage Types (ref: Zenrized Osaka)",
+          "scope": "storage.type",
+          "settings": { "fontStyle": "italic" }
+        }
+      ]
+    }
+  ]
+}

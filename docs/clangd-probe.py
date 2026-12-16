@@ -4,7 +4,7 @@ import argparse, atexit, json, os, queue, subprocess, sys, threading, time
 from collections import Counter
 
 CLANGD = "/usr/bin/clangd-21"
-LOG = "/tmp/nord-probe/clangd.log"
+LOG = str(__import__("pathlib").Path(__file__).resolve().parent / "clangd-probe.log")
 
 # standard LSP client legend, like a real editor sends
 LSP_TOKEN_TYPES = ["namespace", "type", "class", "enum", "interface", "struct",

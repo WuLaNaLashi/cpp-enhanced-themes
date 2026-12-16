@@ -500,11 +500,13 @@
         "property": "#9A955A",
         "parameter": "#C9C9A7",
         "type.deduced": "#FFD700",
+        "type": "#FFD700",
         "typeParameter": "#C4B03E",
+        "concept": "#FFD700",
+        "enum": "#FFD700",
         "namespace": "#8A8A8A",
         "macro": "#BD63C5",
         "enumMember": "#9CDCFE",
-        "enum": "#FFD700",
         "operator": "#687687"
     }
 }

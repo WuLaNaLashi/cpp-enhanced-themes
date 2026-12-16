@@ -1,0 +1,144 @@
+{
+  "styled": [
+    {
+      "key": "function.declaration",
+      "family": "行为",
+      "level": 1,
+      "basis": "function/method + declaration 修饰符",
+      "note": "定义点同时带 declaration+definition，与声明不可拆分"
+    },
+    {
+      "key": "method.declaration",
+      "family": "行为",
+      "level": 1,
+      "basis": "method + declaration 修饰符"
+    },
+    {
+      "key": "class.constructorOrDestructor",
+      "family": "行为",
+      "level": 1,
+      "basis": "class + constructorOrDestructor 修饰符",
+      "note": "clangd-21 实测把构造/析构发成 class 槽，钉回函数色"
+    },
+    {
+      "key": "property",
+      "family": "数据",
+      "level": 2,
+      "basis": "property（非静态成员变量；const 成员恒带 readonly）"
+    },
+    {
+      "key": "parameter",
+      "family": "数据",
+      "level": 2,
+      "basis": "parameter（按非 const 引用传参时带 usedAsMutableReference）"
+    },
+    {
+      "key": "type.deduced",
+      "family": "类型",
+      "level": 1,
+      "basis": "type + deduced 修饰符（auto 关键字单独成 token）。实测 clangd-21 间歇行为：初始化器为指针返回的函数调用时不发该 token，此类 auto 回退 TextMate 关键字色"
+    },
+    {
+      "key": "type",
+      "family": "类型",
+      "level": 1,
+      "basis": "type（typedef/using 别名/系统 typedef/依赖类型名）"
+    },
+    {
+      "key": "typeParameter",
+      "family": "类型",
+      "level": 2,
+      "basis": "typeParameter（非类型模板参数恒带 readonly）"
+    },
+    {
+      "key": "concept",
+      "family": "类型",
+      "level": 2,
+      "basis": "concept（C++20；当前 -std=c++17 环境不验收，规则预留）"
+    },
+    {
+      "key": "enum",
+      "family": "类型",
+      "level": 2,
+      "basis": "enum（枚举类型名）"
+    },
+    {
+      "key": "namespace",
+      "family": "结构",
+      "level": 3,
+      "basis": "namespace（定义与全部限定使用点；std 带 defaultLibrary）"
+    },
+    {
+      "key": "macro",
+      "family": "特殊",
+      "level": 1,
+      "basis": "macro（定义与展开使用点；宏形参不发 token）"
+    },
+    {
+      "key": "enumMember",
+      "family": "特殊",
+      "level": 1,
+      "basis": "enumMember（恒带 readonly 修饰符）"
+    },
+    {
+      "key": "operator",
+      "family": "行为",
+      "level": 3,
+      "basis": "operator（:: . -> 标点不发 token，由 TextMate keyword.operator 兜底弱化）"
+    }
+  ],
+  "unstyled": [
+    {
+      "key": "variable",
+      "family": "数据",
+      "reason": "全局/局部/静态成员在 clangd 图例中同名 variable（索引不同），VS Code 按名映射后必然同色；作数据基准色"
+    },
+    {
+      "key": "class / interface",
+      "family": "类型",
+      "reason": "官方 TextMate 已着色（entity.name.class），保持原版"
+    },
+    {
+      "key": "label",
+      "family": "特殊",
+      "reason": "雷区：不给罕见 token 设高饱和专属色（clangd 曾给意外场景发 label）；实测本机 21.1.8 仅 goto 标签触发"
+    },
+    {
+      "key": "unknown",
+      "family": "类型",
+      "reason": "头文件同名代理推断失败时的退化 token，配色无法修复"
+    },
+    {
+      "key": "modifier",
+      "family": "行为",
+      "reason": "override/final 走官方关键字色已足够"
+    },
+    {
+      "key": "bracket",
+      "family": "结构",
+      "reason": "模板尖括号保持标点色，弱化处理反而增加噪音"
+    },
+    {
+      "key": "defaultLibrary 微调",
+      "family": "结构",
+      "reason": "拒绝：std 类型暗化与 namespace 灰化重复，纯噪音"
+    }
+  ],
+  "pending": [
+    {
+      "key": "variable.readonly / property.readonly",
+      "proposal": "const 值同色相明度降档",
+      "status": "待预览审批"
+    },
+    {
+      "key": "*.deprecated",
+      "proposal": "灰化 + 删除线（仅删线不改色会丢失类型色，故灰化到主题弱化色）",
+      "status": "待预览审批"
+    },
+    {
+      "key": "parameter.usedAsMutableReference",
+      "proposal": "偏暖变体色——该函数可能修改实参的安全信号",
+      "status": "待预览审批"
+    }
+  ]
+}

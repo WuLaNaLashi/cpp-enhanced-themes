@@ -1,6 +1,6 @@
 # Nord C++ Enhanced / Nord C++ Enhanced Italic
 
-基于 [Nord for Visual Studio Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 修改，只增不改：UI 配色与全部 TextMate 规则原样保留。
+基于 [Nord for Visual Studio Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 修改：保留原版全部 UI 与 TextMate 配置，仅叠加 C++ 语义增强层。
 
 色值约束：全部取自 Nord 官方 16 色 + 6 个 Nord 风格派生间色（同饱和度、同亮度家族内插值），不引入外来色系。
 
@@ -15,7 +15,9 @@
 | 局部变量 | `#D8DEE9` nord4 | 官方，不变 |
 | 内建类型关键字（TextMate） | `#6F91B6` | 派生（nord9 加深） |
 | auto | `#8FBCBB` nord7 | 官方色 |
+| typedef/using 别名 | `#8FBCBB` nord7 | 官方色 |
 | 类/结构体/枚举类型名 | `#8FBCBB` nord7 | 官方，不变 |
+| concept | `#8FBCBB` nord7 | 官方色（C++20 预留） |
 | 模板参数 | `#7FA8A4` | 派生 |
 | 命名空间 | `#5E81AC` nord10 | 官方色 |
 | 宏 | `#D08770` nord12 | 官方色（全主题唯一橙，高频日志宏刻意醒目） |
