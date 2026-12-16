@@ -53,4 +53,4 @@ code --install-extension nord-cpp-enhanced-0.2.0.vsix
 
 语义槽位划分基于 clangd-21 实测（5 个文件约 2600 个 token 的图例探测）：内建类型关键字/字面量/注释/this clangd 不发 token，故走 TextMate；全局/局部/静态成员变量在 clangd 图例中同名 `variable`，按名映射后同色。详见 `docs/preview-v1.html`（v1 审批预览页）。
 
-发布：publisher 已注册为 **HX**。待办：仓库推送到 GitHub 后补 `package.json` 的 `repository` 字段（推送前发布用 `--allow-missing-repository`）；可选补 `icon.png`（无则用默认灰图）。发布命令：`npx @vscode/vsce publish -p <PAT>`（首次先在 marketplace.visualstudio.com/manage 创建 publisher `HX`，PAT 需勾选 Marketplace → Manage 权限）。
+发布：publisher 已注册为 **HX**。待办：仓库推送到 GitHub 后补 `package.json` 的 `repository` 字段（推送前发布用 `--allow-missing-repository`）；发布命令：`npx @vscode/vsce publish -p <PAT>`（首次先在 marketplace.visualstudio.com/manage 创建 publisher `HX`，PAT 需勾选 Marketplace → Manage 权限）。

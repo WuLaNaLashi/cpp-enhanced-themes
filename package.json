@@ -5,6 +5,7 @@
   "version": "0.2.0",
   "publisher": "HX",
   "license": "MIT",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.70.0"
   },
