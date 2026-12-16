@@ -2,6 +2,7 @@
 icon.svg
 # dev 文件不进运行时包
 docs/
+.github/
 .vscodeignore
 .gitignore
 *.vsix
