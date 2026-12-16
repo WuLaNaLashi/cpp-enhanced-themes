@@ -306,8 +306,8 @@
         "welcomePage.buttonBackground": "#434c5e",
         "welcomePage.buttonHoverBackground": "#4c566a",
         "widget.shadow": "#00000066",
-        "editorInlayHint.parameterForeground": "#A2B5CD",
-        "editorInlayHint.typeForeground": "#8FBCBB"
+        "editorInlayHint.parameterForeground": "#616E88",
+        "editorInlayHint.typeForeground": "#616E88"
     },
     "tokenColors": [
         {

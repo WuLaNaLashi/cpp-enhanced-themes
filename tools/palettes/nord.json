@@ -21,8 +21,8 @@
     "parameter.usedAsMutableReference": "#B4A3A8"
   },
   "colorsExtra": {
-    "editorInlayHint.parameterForeground": "#A2B5CD",
-    "editorInlayHint.typeForeground": "#8FBCBB"
+    "editorInlayHint.parameterForeground": "#616E88",
+    "editorInlayHint.typeForeground": "#616E88"
   },
   "textMateExtra": [
     {
