@@ -1,15 +1,35 @@
 # Cpp-Enhanced-Themes
 
-C++ 语义增强主题集合。收录的主题均由原版主题修改而来：原版面向所有语言，C++ 的语义信息利用率低——所有变量一个颜色、命名空间没有标记、宏混在函数里。本集合保留原版的全部 UI 与 TextMate 配置，仅**叠加一层 C++ 语义增强**（semanticTokenColors）：语义覆盖范围内的最终颜色由语义规则决定，覆盖范围之外完全保持原版。
+一组针对 C++ 开发优化的 VS Code 配色主题。
+
+以现有优秀主题为底座，在完整保留原主题 UI 风格与 TextMate 配置的基础上，利用 clangd 提供的 Semantic Tokens 增强 C++ 代码的语义辨识度：函数声明与调用点、成员变量、局部变量、函数形参、auto 推导、模板参数、命名空间、宏、枚举成员……各自拥有独立的视觉身份。
+
+**不改变原主题的整体视觉风格，只增强 C++ 代码的语义表达。**
+
+## 效果展示
+
+每个收录主题提供「原版 vs 增强」的全槽位交互对比页（同一段 C++ 代码并排渲染，虚线下划线标出所有改动槽位）：
+
+| 底座 | 交互对比页 |
+|---|---|
+| Nord | [docs/compare-nord.html](docs/compare-nord.html) |
+| Visual Assist Dark | [docs/compare-va-dark.html](docs/compare-va-dark.html) |
+
+页内颜色为设计映射示意；真机渲染以 VS Code + clangd 实测为准。
 
 ## 设计原则
 
-- **语义优先**：颜色表达代码角色（结构 / 行为 / 数据 / 类型 / 特殊五个语义家族），不追求 token 类型的穷举区分
+- **语义优先**：颜色表达代码角色，不追求 token 类型的穷举区分
 - **风格继承**：槽位颜色全部取自底座主题自身色系（同饱和度、同亮度家族内派生），不引入外来色系
-- **强度分级**：一级重点（函数、类型、宏、枚举成员）、二级辅助（变量三兄弟、模板参数）、三级弱化（命名空间、运算符）
+- **强度分级**：
+  | 级别 | 对象 | 目的 |
+  |---|---|---|
+  | 一级·重点 | 函数、类型、宏、枚举成员 | 快速识别核心元素 |
+  | 二级·辅助 | 成员变量、局部变量、形参、模板参数 | 辅助追踪数据流与类型关系 |
+  | 三级·弱化 | 命名空间、运算符 | 结构提示，不干扰主体 |
 - **克制增强**：只有显著改善阅读的语义差异才值得独立配色；实测依据统一记录在 [`tools/slots.json`](tools/slots.json)
 
-## 通过颜色能区分的 C++ 语法特征
+## C++ 语义增强映射
 
 | 语法特征 | 语义槽位 | 区分意义 |
 |---|---|---|
@@ -17,16 +37,20 @@ C++ 语义增强主题集合。收录的主题均由原版主题修改而来：�
 | 构造/析构函数 | `class.constructorOrDestructor` | 保持函数色（clangd 将其归入 class 槽，不修会与类名撞色） |
 | 成员变量 | `property` | `this->x` 的属性感，与局部变量分离 |
 | 函数形参 | `parameter` | 签名与函数体之间可追踪 |
+| const 局部 / const 成员 | `variable.readonly` `property.readonly` | 常量同色相降档明度 |
 | 局部变量 | `variable` | 变量的基准色 |
 | auto 推导 | `type.deduced` | 「类型是推导出来的」显性化 |
+| typedef / using 别名 | `type` | 归入类型家族 |
 | 模板参数 | `typeParameter` | `vector<T>` 里的 T 不混入正文 |
+| concept | `concept` | C++20 类型约束（预留） |
 | 命名空间 | `namespace` | 所有 `std::`、项目限定名成为结构标记 |
 | 宏 | `macro` | 与函数分离——宏有坑，值得被看见 |
 | 枚举成员 / 枚举类型名 | `enumMember` / `enum` | 常量语义显性化 |
-| 运算符（弱化） | `operator` + TextMate `keyword.operator` | `== && +=` 退灰，视觉重量还给关键字 |
-| 内建类型关键字（视原主题） | TextMate `storage.type` 兜底 | clangd 不发内建关键字的语义 token |
+| 运算符（弱化） | `operator` + TextMate `keyword.operator` | 语义层管 clangd 发出的运算符，TextMate 层兜住其余 |
+| 废弃 API | `*.deprecated` | 灰化 + 删除线：一眼可见「别再调这个」 |
+| 按可变引用传递的形参 | `parameter.usedAsMutableReference` | 暖色变体：该函数可能修改实参 |
 
-**有意不区分的**（实测后的设计决定）：
+**有意不区分的**（实测后的设计决定，详见 [`tools/slots.json`](tools/slots.json)）：
 
 - 全局/局部/静态成员变量同槽同色——clangd 图例中三者同名 `variable`，且真实代码中可变全局极少
 - `label` 槽不设色——不给罕见 token 类型设高饱和专属色，避免意外命中时满屏刺眼
@@ -46,7 +70,24 @@ C++ 语义增强主题集合。收录的主题均由原版主题修改而来：�
 
 语义槽位由 **clangd** 提供语义 token（其他语言服务器的语义支持未验证）；无语义覆盖的部分（字面量、注释、预处理指令等）由 TextMate 规则兜底。
 
-## 验证配色
+## 语义支持与工作原理
+
+- clangd 分析代码后按 LSP Semantic Tokens 协议为每个标识符标注语义类型与修饰符
+- 主题的 `semanticTokenColors` 将这些类型映射为颜色：语义覆盖到的位置按语义规则渲染，未覆盖的位置完全回退原版 TextMate 规则
+- 槽位规范是**主题侧的视觉映射规范**，不绑定任何语言服务器的分类体系——当前按 clangd-21 实测校准（个别 clangd 间歇行为已记录在 slots.json），接入其他语言服务器需重新校准
+
+## 验证
 
 - **LSP 层（自动）**：`python3 tools/verify.py` —— 探针向 clangd 查询 [`docs/acceptance.cpp`](docs/acceptance.cpp) 的语义 token，逐行断言与期望槽位相符
 - **颜色层（人工）**：命令面板 →「检查编辑器标记和作用域」（Inspect Editor Tokens and Scopes），点任意 token 查看实际语义类型与颜色
+
+## 开发与构建
+
+```
+sources/               底座原版主题（vendored，登记来源与版本）
+tools/slots.json       语义槽位规范（单一事实源）
+tools/palettes/        每底座一份色板
+tools/build.py         生成器：底座 + 槽位 + 色板 → themes/*.json（含键集合校验）
+```
+
+构建：`python3 tools/build.py`。发布：`git tag v0.2.x && git push origin v0.2.x`（GitHub Actions 自动打包发布）。
