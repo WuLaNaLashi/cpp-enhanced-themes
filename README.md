@@ -44,7 +44,7 @@ C++ 语义增强主题集合（规划中，当前收录两个底座）。每个�
 ## 安装
 
 ```sh
-code --install-extension nord-cpp-enhanced-0.2.0.vsix
+code --install-extension cpp-enhanced-themes-0.2.0.vsix
 ```
 
 需要 clangd（或 cpptools）提供语义 token 才能呈现完整效果；无语义覆盖的部分由 TextMate 兜底。
