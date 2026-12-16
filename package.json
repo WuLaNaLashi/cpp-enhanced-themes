@@ -3,9 +3,8 @@
   "displayName": "C++ Enhanced Themes",
   "description": "C++ 语义增强主题集合：Nord（含 Italic 变体）与 Visual Assist Dark。基于原主题只增不改，补齐语义 token 配色——函数声明/成员/形参/auto/模板参数/命名空间/宏/枚举成员各自成槽。",
   "version": "0.2.0",
-  "publisher": "your-publisher-id",
+  "publisher": "HX",
   "license": "MIT",
-  "icon-placeholder": "ponytail: 发布前需补 icon.png 和真实 LICENSE 文本",
   "engines": {
     "vscode": "^1.70.0"
   },
@@ -19,10 +18,6 @@
     "semantic highlighting",
     "clangd"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://example.com/placeholder/nord-cpp-enhanced"
-  },
   "contributes": {
     "themes": [
       {
