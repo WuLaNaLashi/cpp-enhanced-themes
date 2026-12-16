@@ -1,4 +1,4 @@
-# C++ Enhanced Themes
+# Cpp-Enhanced-Themes
 
 C++ 语义增强主题集合（规划中，当前收录两个底座）。每个主题基于原主题**只增不改**：UI 与全部 TextMate 规则原样保留，新增同一套语义槽位结构（semanticTokenColors）和少量 C++ TextMate 兜底规则——函数声明/成员变量/形参/auto/模板参数/命名空间/宏/枚举成员/运算符各自成槽。
 

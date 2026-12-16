@@ -1,6 +1,6 @@
 {
   "name": "cpp-enhanced-themes",
-  "displayName": "C++ Enhanced Themes",
+  "displayName": "Cpp-Enhanced-Themes",
   "description": "C++ 语义增强主题集合：Nord（含 Italic 变体）与 Visual Assist Dark。基于原主题只增不改，补齐语义 token 配色——函数声明/成员/形参/auto/模板参数/命名空间/宏/枚举成员各自成槽。",
   "version": "0.2.1",
   "publisher": "HX",
