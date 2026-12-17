@@ -19,8 +19,8 @@
     "*.deprecated": { "foreground": "#586E75", "strikethrough": true }
   },
   "colorsExtra": {
-    "editorInlayHint.parameterForeground": "#586E75",
-    "editorInlayHint.typeForeground": "#586E75"
+    "editorInlayHint.parameterForeground": "#405055",
+    "editorInlayHint.typeForeground": "#405055"
   },
   "textMateExtra": [
     {

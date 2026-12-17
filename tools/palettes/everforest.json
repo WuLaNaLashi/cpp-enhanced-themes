@@ -20,8 +20,8 @@
   },
   "colorsExtra": {
     "editor.background": "#272e33",
-    "editorInlayHint.parameterForeground": "#859289",
-    "editorInlayHint.typeForeground": "#859289"
+    "editorInlayHint.parameterForeground": "#646F6B",
+    "editorInlayHint.typeForeground": "#646F6B"
   },
   "textMateExtra": [
     {
