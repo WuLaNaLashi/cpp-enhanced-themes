@@ -1,4 +1,4 @@
-# Visual Assist Dark C++ Enhanced
+# Cpp-Enhanced-VA-Dark
 
 基于 [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0 修改：保留原版全部 UI 与 TextMate 配置，仅叠加 C++ 语义增强层（含补 `semanticHighlighting` 开关）。
 

@@ -8,3 +8,4 @@
 | `visual-assist-dark-1.0.0.json` | https://github.com/septag/vscode-visual-assist-dark | 1.0.0 |
 | `solarized-osaka-0.1.1.json` | https://github.com/sherloach/solarized-osaka | 0.1.1 |
 | `everforest-dark-0.3.0.json` | https://github.com/sainnhe/everforest-vscode | 0.3.0 |
+| `light_vs.json` / `light_plus.json` / `light_modern.json` | VS Code 内置（/usr/share/code/resources/app/extensions/theme-defaults/） | 随 VS Code 版本 |

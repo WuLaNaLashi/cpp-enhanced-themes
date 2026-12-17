@@ -20,8 +20,14 @@
   },
   "colorsExtra": {
     "editor.background": "#272e33",
+    "editorInlayHint.background": "#3C4142",
+    "editorInlayHint.typeBackground": "#3C4142",
+    "editorInlayHint.parameterBackground": "#3C4142",
+    "rust_analyzer.inlayHints.background": "#3C4142",
+    "editorInlayHint.foreground": "#646F6B",
+    "editorInlayHint.typeForeground": "#646F6B",
     "editorInlayHint.parameterForeground": "#646F6B",
-    "editorInlayHint.typeForeground": "#646F6B"
+    "rust_analyzer.inlayHints.foreground": "#646F6B"
   },
   "textMateExtra": [
     {
@@ -33,7 +39,7 @@
   "outputs": [
     {
       "file": "themes/everforest-enhanced-color-theme.json",
-      "themeName": "Everforest-Enhanced"
+      "themeName": "Cpp-Enhanced-Everforest"
     }
   ]
 }

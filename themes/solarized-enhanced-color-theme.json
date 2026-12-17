@@ -1,5 +1,5 @@
 {
-    "name": "Solarized-Enhanced",
+    "name": "Cpp-Enhanced-Solarized",
     "type": "dark",
     "semanticHighlighting": true,
     "semanticTokenColors": {
@@ -1192,6 +1192,7 @@
         "editorBracketPairGuide.activeBackground4": "#25aac2",
         "editorBracketPairGuide.activeBackground5": "#859900",
         "editorBracketPairGuide.activeBackground6": "#B58900",
+        "editorInlayHint.background": "#102329",
         "editorInlayHint.parameterForeground": "#405055",
         "editorInlayHint.typeForeground": "#405055"
     }

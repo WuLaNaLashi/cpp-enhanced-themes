@@ -10,19 +10,19 @@
 
 同一份 C++ 样例（[`docs/acceptance.cpp`](docs/acceptance.cpp)），左：原版主题，右：C++ Enhanced。VS Code + clangd-21 真实渲染，自动截图。
 
-**Nord C++ Enhanced**
+**Cpp-Enhanced-Nord**
 
 ![Nord 原版 vs 增强](docs/images/compare-nord.png)
 
-**Visual Assist Dark C++ Enhanced**
+**Cpp-Enhanced-VA-Dark**
 
 ![VA Dark 原版 vs 增强](docs/images/compare-va-dark.png)
 
-**Solarized-Enhanced**
+**Cpp-Enhanced-Solarized**
 
 ![Solarized Osaka 原版 vs 增强](docs/images/compare-solarized.png)
 
-**Everforest-Enhanced**（加深背景 `#272e33`）
+**Cpp-Enhanced-Everforest**（加深背景 `#272e33`）
 
 ![Everforest 原版 vs 增强](docs/images/compare-everforest.png)
 
@@ -67,10 +67,11 @@
 
 | 主题 | 底座 | 增强说明 |
 |---|---|---|
-| Nord C++ Enhanced / **Italic** 变体 | [Nord for VS Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 | [docs/nord.md](docs/nord.md) |
-| Visual Assist Dark C++ Enhanced | [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0 | [docs/visual-assist-dark.md](docs/visual-assist-dark.md) |
-| Solarized-Enhanced | [Solarized Osaka](https://github.com/sherloach/solarized-osaka) 0.1.1 | [docs/solarized-osaka.md](docs/solarized-osaka.md) |
-| Everforest-Enhanced | [Everforest](https://github.com/sainnhe/everforest-vscode) 0.3.0 | [docs/everforest.md](docs/everforest.md) |
+| Cpp-Enhanced-Nord / **Italic** 变体 | [Nord for VS Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 | [docs/nord.md](docs/nord.md) |
+| Cpp-Enhanced-VA-Dark | [Visual Assist Dark](https://github.com/septag/vscode-visual-assist-dark) 1.0.0 | [docs/visual-assist-dark.md](docs/visual-assist-dark.md) |
+| Cpp-Enhanced-Solarized | [Solarized Osaka](https://github.com/sherloach/solarized-osaka) 0.1.1 | [docs/solarized-osaka.md](docs/solarized-osaka.md) |
+| Cpp-Enhanced-Everforest | [Everforest](https://github.com/sainnhe/everforest-vscode) 0.3.0 | [docs/everforest.md](docs/everforest.md) |
+| Cpp-Enhanced-Light（亮色） | VS Code 内置 Light+ / Light Modern | [docs/light-plus.md](docs/light-plus.md) |
 
 主题文件由 `tools/build.py` 从底座源文件（`sources/`）与色板（`tools/palettes/`）生成，不手工编辑；接入新底座的流程见 [`docs/adding-a-theme.md`](docs/adding-a-theme.md)。
 

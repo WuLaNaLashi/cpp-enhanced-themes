@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
 # 自动截图：在 Xvfb 虚拟显示中启动隔离 VS Code 实例，对每个主题截取真实渲染
 # 产出：docs/images/compare-nord.png / compare-va-dark.png（原版 | 增强 并排）
-# 前置：tools/build.py 已构建主题；根目录有 cpp-enhanced-themes-*.vsix；npm 可联网
+# 前置：根目录有 cpp-enhanced-themes-*.vsix；npm 可联网
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 W=/tmp/cppet-shoot
 DISPLAY_NUM=99
 PORT=9222
+
+echo '== 0. 重建主题并打包新 vsix（杜绝旧 vsix 截图陷阱）=='
+python3 "$ROOT/tools/build.py" >/dev/null
+python3 "$ROOT/tools/make-vsix.py"
+VSIX=$(ls "$ROOT"/cpp-enhanced-themes-*.vsix | head -1)
+echo "VSIX=$VSIX"
 
 rm -rf "$W"
 mkdir -p "$W/profile/User" "$W/ext" "$W/ws" "$W/shooter" "$ROOT/docs/images"
@@ -100,13 +106,15 @@ EOF
 
 echo '== 3. 四次截图 =='
 shoot "Nord"                             "$W/shot-nord-orig.png" 9222 '' Idle
-shoot "Nord C++ Enhanced"                "$W/shot-nord-enh.png"  9223 'rgb(235, 203, 139)' Idle
+shoot "Cpp-Enhanced-Nord"                "$W/shot-nord-enh.png"  9223 'rgb(235, 203, 139)' Idle
 shoot "Visual Assist Dark Theme"         "$W/shot-va-orig.png"   9224 '' Idle
-shoot "Visual Assist Dark C++ Enhanced"  "$W/shot-va-enh.png"    9225 'rgb(156, 220, 254)' Idle
+shoot "Cpp-Enhanced-VA-Dark"  "$W/shot-va-enh.png"    9225 'rgb(156, 220, 254)' Idle
 shoot "Solarized Osaka"                  "$W/shot-sol-orig.png"  9226 'rgb(133, 153, 0)' Idle
-shoot "Solarized-Enhanced"               "$W/shot-sol-enh.png"   9227 'rgb(88, 110, 117)' example
+shoot "Cpp-Enhanced-Solarized"               "$W/shot-sol-enh.png"   9227 'rgb(88, 110, 117)' example
 shoot "Everforest Dark"                  "$W/shot-ef-orig.png"   9228 ''
-shoot "Everforest-Enhanced"              "$W/shot-ef-enh.png"    9229 'rgb(214, 153, 182)' Idle
+shoot "Cpp-Enhanced-Everforest"              "$W/shot-ef-enh.png"    9229 'rgb(214, 153, 182)' Idle
+shoot "Light Modern"                         "$W/shot-light-orig.png" 9230 'rgb(0, 112, 193)' Idle
+shoot "Cpp-Enhanced-Light"                   "$W/shot-light-enh.png"  9231 'rgb(4, 81, 165)' MAX_COUNT
 
 kill $XVFB_PID 2>/dev/null || true
 rm -f /tmp/.X"$DISPLAY_NUM"-lock 2>/dev/null || true
@@ -116,5 +124,6 @@ convert "$W/shot-nord-orig.png" "$W/shot-nord-enh.png" -resize x800 +append "$RO
 convert "$W/shot-va-orig.png"   "$W/shot-va-enh.png"   -resize x800 +append "$ROOT/docs/images/compare-va-dark.png"
 convert "$W/shot-sol-orig.png"  "$W/shot-sol-enh.png"  -resize x800 +append "$ROOT/docs/images/compare-solarized.png"
 convert "$W/shot-ef-orig.png"   "$W/shot-ef-enh.png"   -resize x800 +append "$ROOT/docs/images/compare-everforest.png"
+convert "$W/shot-light-orig.png" "$W/shot-light-enh.png" -resize x800 +append "$ROOT/docs/images/compare-light.png"
 ls -la "$ROOT/docs/images/"
 echo DONE

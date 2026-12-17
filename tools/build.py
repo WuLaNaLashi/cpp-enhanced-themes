@@ -31,7 +31,14 @@ def main() -> int:
         if have != styled_keys:
             errors.append(f"{pf.name}: 槽位键集合不符 缺失={sorted(styled_keys - have)} 多余={sorted(have - styled_keys)}")
             continue
-        base = load_jsonc(ROOT / 'sources' / p['base'])
+        if 'baseChain' in p:
+            # include 链底座（如 Light Modern → Light+ → Light VS）：按顺序合并，后者覆盖前者
+            base = {}
+            for bf in p['baseChain']:
+                base.update(load_jsonc(ROOT / 'sources' / bf))
+            base.pop('include', None)  # 链已在构建期解析，防止 VS Code 找不到被 include 的文件
+        else:
+            base = load_jsonc(ROOT / 'sources' / p['base'])
         for out in p['outputs']:
             d = json.loads(json.dumps(base))
             d['name'] = out['themeName']

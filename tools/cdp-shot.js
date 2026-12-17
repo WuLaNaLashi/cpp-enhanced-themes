@@ -69,12 +69,16 @@ async function waitReady(url, ms) {
   const probe = await page.evaluate(id => {
     const spans = [...document.querySelectorAll('.view-lines span')];
     const colors = spans
-      .filter(s => s.textContent.trim() === id)
+      .filter(s => s.textContent.trim().includes(id))
       .map(s => getComputedStyle(s).color);
     const sb = document.querySelector('.statusbar');
     return { colors, clangd: sb ? sb.textContent.includes('clangd') : false };
   }, probeId);
   console.log(`${probeId} 实际色:`, JSON.stringify(probe.colors), '| 状态栏含 clangd:', probe.clangd);
+
+  // 先截图再断言：断言失败时也留下现场图便于排查
+  await page.screenshot({ path: out });
+
   const want = process.argv[5];
   if (want) {
     if (!probe.colors.some(c => c === want)) {

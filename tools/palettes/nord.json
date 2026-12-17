@@ -42,11 +42,11 @@
   "outputs": [
     {
       "file": "themes/nord-cpp-enhanced-color-theme.json",
-      "themeName": "Nord C++ Enhanced"
+      "themeName": "Cpp-Enhanced-Nord"
     },
     {
       "file": "themes/nord-cpp-enhanced-italic-color-theme.json",
-      "themeName": "Nord C++ Enhanced Italic",
+      "themeName": "Cpp-Enhanced-Nord-Italic",
       "tokenExtra": [
         {
           "name": "Italic Control Flow (ref: Zenrized Osaka)",

@@ -1,0 +1,40 @@
+{
+  "baseChain": ["light_vs.json", "light_plus.json", "light_modern.json"],
+  "slots": {
+    "class.constructorOrDestructor": "#795E26",
+    "property": "#0070C1",
+    "property.readonly": "#4094D1",
+    "parameter": "#811F3F",
+    "parameter.usedAsMutableReference": "#521932",
+    "type.deduced": "#267F99",
+    "type": "#267F99",
+    "typeParameter": "#236B7D",
+    "concept": "#236B7D",
+    "enum": "#267F99",
+    "namespace": "#767676",
+    "macro": "#0451A5",
+    "enumMember": "#098658",
+    "operator": "#767676",
+    "variable.readonly": "#4D58A6",
+    "*.deprecated": { "foreground": "#767676", "strikethrough": true }
+  },
+  "colorsExtra": {
+    "editorInlayHint.background": "#EAEAEA",
+    "editorInlayHint.parameterForeground": "#949494",
+    "editorInlayHint.typeForeground": "#949494"
+  },
+  "semanticHighlighting": true,
+  "textMateExtra": [
+    {
+      "name": "Operators Dimmed (Enhanced)",
+      "scope": "keyword.operator",
+      "settings": { "foreground": "#767676" }
+    }
+  ],
+  "outputs": [
+    {
+      "file": "themes/cpp-enhanced-light-color-theme.json",
+      "themeName": "Cpp-Enhanced-Light"
+    }
+  ]
+}

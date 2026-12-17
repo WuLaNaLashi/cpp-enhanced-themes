@@ -20,6 +20,7 @@
     "parameter.usedAsMutableReference": "#C5A5B1"
   },
   "colorsExtra": {
+    "editorInlayHint.background": "#33373B",
     "editorInlayHint.parameterForeground": "#687687",
     "editorInlayHint.typeForeground": "#687687"
   },
@@ -38,7 +39,7 @@
   "outputs": [
     {
       "file": "themes/visual-assist-dark-cpp-enhanced-color-theme.json",
-      "themeName": "Visual Assist Dark C++ Enhanced"
+      "themeName": "Cpp-Enhanced-VA-Dark"
     }
   ]
 }

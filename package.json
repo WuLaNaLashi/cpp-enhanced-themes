@@ -1,8 +1,8 @@
 {
   "name": "cpp-enhanced-themes",
   "displayName": "Cpp-Enhanced-Themes",
-  "description": "C++ 语义增强主题集合：保留 Nord / Visual Assist Dark 原版视觉，叠加 clangd 语义配色——成员变量/形参/const/auto/模板参数/命名空间/宏/枚举成员/废弃 API 各自有视觉身份。",
-  "version": "0.4.1",
+  "description": "C++ 语义增强主题集合：Nord / Visual Assist Dark / Solarized / Everforest / Light+ 五个底座，保留原版视觉叠加 clangd 语义配色——成员变量/形参/const/auto/模板参数/命名空间/宏/枚举成员/废弃 API 各自有视觉身份。",
+  "version": "0.5.0",
   "publisher": "HX",
   "license": "MIT",
   "icon": "icon.png",
@@ -30,29 +30,34 @@
   "contributes": {
     "themes": [
       {
-        "label": "Nord C++ Enhanced",
+        "label": "Cpp-Enhanced-Nord",
         "uiTheme": "vs-dark",
         "path": "./themes/nord-cpp-enhanced-color-theme.json"
       },
       {
-        "label": "Nord C++ Enhanced Italic",
+        "label": "Cpp-Enhanced-Nord-Italic",
         "uiTheme": "vs-dark",
         "path": "./themes/nord-cpp-enhanced-italic-color-theme.json"
       },
       {
-        "label": "Visual Assist Dark C++ Enhanced",
+        "label": "Cpp-Enhanced-VA-Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/visual-assist-dark-cpp-enhanced-color-theme.json"
       },
       {
-        "label": "Solarized-Enhanced",
+        "label": "Cpp-Enhanced-Solarized",
         "uiTheme": "vs-dark",
         "path": "./themes/solarized-enhanced-color-theme.json"
       },
       {
-        "label": "Everforest-Enhanced",
+        "label": "Cpp-Enhanced-Everforest",
         "uiTheme": "vs-dark",
         "path": "./themes/everforest-enhanced-color-theme.json"
+      },
+      {
+        "label": "Cpp-Enhanced-Light",
+        "uiTheme": "vs",
+        "path": "./themes/cpp-enhanced-light-color-theme.json"
       }
     ]
   }

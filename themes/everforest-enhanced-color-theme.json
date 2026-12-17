@@ -1,5 +1,5 @@
 {
-    "name": "Everforest-Enhanced",
+    "name": "Cpp-Enhanced-Everforest",
     "type": "dark",
     "semanticHighlighting": true,
     "semanticTokenColors": {
@@ -172,11 +172,11 @@
         "editorWhitespace.foreground": "#475258",
         "editorIndentGuide.background": "#9aa79d20",
         "editorIndentGuide.activeBackground": "#9aa79d50",
-        "editorInlayHint.background": "#2d353b00",
-        "editorInlayHint.foreground": "#7f897da0",
-        "editorInlayHint.typeBackground": "#2d353b00",
+        "editorInlayHint.background": "#3C4142",
+        "editorInlayHint.foreground": "#646F6B",
+        "editorInlayHint.typeBackground": "#3C4142",
         "editorInlayHint.typeForeground": "#646F6B",
-        "editorInlayHint.parameterBackground": "#2d353b00",
+        "editorInlayHint.parameterBackground": "#3C4142",
         "editorInlayHint.parameterForeground": "#646F6B",
         "editorRuler.foreground": "#475258a0",
         "editorCodeLens.foreground": "#7f897da0",
@@ -496,8 +496,8 @@
         "gitlens.decorations.branchMissingUpstreamForegroundColor": "#e67e80",
         "issues.open": "#83c092",
         "issues.closed": "#e67e80",
-        "rust_analyzer.inlayHints.foreground": "#7f897da0",
-        "rust_analyzer.inlayHints.background": "#2d353b00",
+        "rust_analyzer.inlayHints.foreground": "#646F6B",
+        "rust_analyzer.inlayHints.background": "#3C4142",
         "rust_analyzer.syntaxTreeBorder": "#e67e80"
     },
     "tokenColors": [

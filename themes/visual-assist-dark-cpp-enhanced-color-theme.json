@@ -488,10 +488,11 @@
         "editorWhitespace.foreground": "#FFFFFF40",
         "editor.lineHighlightBackground": "#0F0F0F",
         "editor.selectionBackground": "#264F78",
+        "editorInlayHint.background": "#33373B",
         "editorInlayHint.parameterForeground": "#687687",
         "editorInlayHint.typeForeground": "#687687"
     },
-    "name": "Visual Assist Dark C++ Enhanced",
+    "name": "Cpp-Enhanced-VA-Dark",
     "semanticHighlighting": true,
     "semanticTokenColors": {
         "class.constructorOrDestructor": "#FF8000",

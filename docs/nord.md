@@ -1,4 +1,4 @@
-# Nord C++ Enhanced / Nord C++ Enhanced Italic
+# Cpp-Enhanced-Nord / Cpp-Enhanced-Nord-Italic
 
 基于 [Nord for Visual Studio Code](https://github.com/nordtheme/visual-studio-code) 0.19.0 修改：保留原版全部 UI 与 TextMate 配置，仅叠加 C++ 语义增强层。
 

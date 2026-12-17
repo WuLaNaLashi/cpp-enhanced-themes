@@ -1,4 +1,4 @@
-# Everforest-Enhanced
+# Cpp-Enhanced-Everforest
 
 基于 [Everforest](https://github.com/sainnhe/everforest-vscode) 0.3.0（Everforest Dark）修改：保留原版全部 UI、TextMate 配置与其自带语义层，按本集合的标准槽位规范叠加/覆盖。
 

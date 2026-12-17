@@ -1,4 +1,4 @@
-# Solarized-Enhanced
+# Cpp-Enhanced-Solarized
 
 基于 [Solarized Osaka](https://github.com/sherloach/solarized-osaka) 0.1.1 修改：保留原版全部 UI、TextMate 配置与其自带语义层，按本集合的标准 18 槽规范叠加/覆盖。
 
