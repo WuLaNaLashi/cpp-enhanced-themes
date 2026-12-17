@@ -1,0 +1,39 @@
+{
+  "base": "everforest-dark-0.3.0.json",
+  "slots": {
+    "class.constructorOrDestructor": "#a7c080",
+    "property": "#83c092",
+    "property.readonly": "#6FA783",
+    "parameter": "#e69875",
+    "parameter.usedAsMutableReference": "#D9832F",
+    "type.deduced": "#7fbbb3",
+    "type": "#7fbbb3",
+    "typeParameter": "#6A9995",
+    "concept": "#6A9995",
+    "enum": "#7fbbb3",
+    "enumMember": "#d699b6",
+    "namespace": "#859289",
+    "macro": "#d699b6",
+    "operator": "#859289",
+    "variable.readonly": "#B5AC96",
+    "*.deprecated": { "foreground": "#859289", "strikethrough": true }
+  },
+  "colorsExtra": {
+    "editor.background": "#272e33",
+    "editorInlayHint.parameterForeground": "#859289",
+    "editorInlayHint.typeForeground": "#859289"
+  },
+  "textMateExtra": [
+    {
+      "name": "Operators Dimmed (Enhanced)",
+      "scope": "keyword.operator",
+      "settings": { "foreground": "#859289" }
+    }
+  ],
+  "outputs": [
+    {
+      "file": "themes/everforest-enhanced-color-theme.json",
+      "themeName": "Everforest-Enhanced"
+    }
+  ]
+}

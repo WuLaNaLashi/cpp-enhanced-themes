@@ -2,7 +2,7 @@
   "name": "cpp-enhanced-themes",
   "displayName": "Cpp-Enhanced-Themes",
   "description": "C++ 语义增强主题集合：保留 Nord / Visual Assist Dark 原版视觉，叠加 clangd 语义配色——成员变量/形参/const/auto/模板参数/命名空间/宏/枚举成员/废弃 API 各自有视觉身份。",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "HX",
   "license": "MIT",
   "icon": "icon.png",
@@ -48,6 +48,11 @@
         "label": "Solarized-Enhanced",
         "uiTheme": "vs-dark",
         "path": "./themes/solarized-enhanced-color-theme.json"
+      },
+      {
+        "label": "Everforest-Enhanced",
+        "uiTheme": "vs-dark",
+        "path": "./themes/everforest-enhanced-color-theme.json"
       }
     ]
   }

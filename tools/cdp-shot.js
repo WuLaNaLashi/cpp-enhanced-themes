@@ -47,6 +47,18 @@ async function waitReady(url, ms) {
       .click({ timeout: 3000 });
     await page.waitForTimeout(800);
   } catch {}
+  // 关闭右侧副边栏/多余编辑器组（关 AI 功能后的空壳）
+  for (const sel of [
+    '[aria-label="Close Secondary Side Bar"]',
+    '[title="Close Secondary Side Bar"]',
+    '[aria-label="Close Group"]',
+    '[title="Close Group"]',
+  ]) {
+    try {
+      const b = page.locator(sel).last();
+      if (await b.count()) await b.click({ timeout: 1500 });
+    } catch {}
+  }
   await page.waitForTimeout(1000);
 
   await page.waitForTimeout(waitMs); // clangd 索引 + 语义 token 渲染

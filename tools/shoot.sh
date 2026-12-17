@@ -26,6 +26,7 @@ cp -r ~/.vscode/extensions/llvm-vs-code-extensions.vscode-clangd-0.6.0 "$W/ext/"
 cp -r ~/.vscode/extensions/arcticicestudio.nord-visual-studio-code-0.19.0 "$W/ext/" 2>/dev/null || true
 cp -r ~/.vscode/extensions/septag.visual-assist-dark-1.0.0 "$W/ext/" 2>/dev/null || true
 cp -r ~/.vscode/extensions/sherloach.solarized-osaka-0.1.1 "$W/ext/" 2>/dev/null || true
+cp -r ~/.vscode/extensions/sainnhe.everforest-0.3.0 "$W/ext/" 2>/dev/null || true
 python3 - "$W/ext" <<'PY'
 import json, sys
 from pathlib import Path
@@ -104,6 +105,8 @@ shoot "Visual Assist Dark Theme"         "$W/shot-va-orig.png"   9224 '' Idle
 shoot "Visual Assist Dark C++ Enhanced"  "$W/shot-va-enh.png"    9225 'rgb(156, 220, 254)' Idle
 shoot "Solarized Osaka"                  "$W/shot-sol-orig.png"  9226 'rgb(133, 153, 0)' Idle
 shoot "Solarized-Enhanced"               "$W/shot-sol-enh.png"   9227 'rgb(88, 110, 117)' example
+shoot "Everforest Dark"                  "$W/shot-ef-orig.png"   9228 ''
+shoot "Everforest-Enhanced"              "$W/shot-ef-enh.png"    9229 'rgb(214, 153, 182)' Idle
 
 kill $XVFB_PID 2>/dev/null || true
 rm -f /tmp/.X"$DISPLAY_NUM"-lock 2>/dev/null || true
@@ -112,5 +115,6 @@ echo '== 4. 并排合成 =='
 convert "$W/shot-nord-orig.png" "$W/shot-nord-enh.png" -resize x800 +append "$ROOT/docs/images/compare-nord.png"
 convert "$W/shot-va-orig.png"   "$W/shot-va-enh.png"   -resize x800 +append "$ROOT/docs/images/compare-va-dark.png"
 convert "$W/shot-sol-orig.png"  "$W/shot-sol-enh.png"  -resize x800 +append "$ROOT/docs/images/compare-solarized.png"
+convert "$W/shot-ef-orig.png"   "$W/shot-ef-enh.png"   -resize x800 +append "$ROOT/docs/images/compare-everforest.png"
 ls -la "$ROOT/docs/images/"
 echo DONE
