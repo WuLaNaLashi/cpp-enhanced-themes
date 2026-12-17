@@ -15,6 +15,10 @@ VSIX=$(ls "$ROOT"/cpp-enhanced-themes-*.vsix | head -1)
 echo "VSIX=$VSIX"
 
 rm -rf "$W"
+# 清理上次失败运行遗留的孤儿实例（否则新安装/启动会被旧实例劫持卡死）
+pkill -f "$W/profile" 2>/dev/null || true
+sleep 2
+pkill -9 -f "$W/profile" 2>/dev/null || true
 mkdir -p "$W/profile/User" "$W/ext" "$W/ws" "$W/shooter" "$ROOT/docs/images"
 # 清残留：旧 Xvfb/锁文件会让新显示起不来
 pkill -f "Xvfb :$DISPLAY_NUM" 2>/dev/null || true
@@ -26,6 +30,42 @@ VSIX=$(ls "$ROOT"/cpp-enhanced-themes-*.vsix | head -1)
 CODE=$(which code)
 
 echo '== 1. 隔离实例装扩展（我们的 vsix 走正规注册，其余手拷+登记）=='
+# 底座扩展若已从本机消失（如 everforest 被卸载），用 vendored 源文件现打极简原版包
+mkdir -p "$W/ef-base/themes"
+cp "$ROOT/sources/everforest-dark-0.3.0.json" "$W/ef-base/themes/everforest-dark.json"
+python3 - "$W/ef-base" <<'PY'
+import json, sys
+from pathlib import Path
+d = Path(sys.argv[1])
+theme = {'label': 'Everforest Dark', 'uiTheme': 'vs-dark', 'path': './themes/everforest-dark.json'}
+pkg = {'name': 'everforest-dark-base', 'publisher': 'base-themes', 'version': '0.3.0',
+       'engines': {'vscode': '^1.70.0'},
+       'contributes': {'themes': [theme]}}
+(d / 'package.json').write_text(json.dumps(pkg, indent=2))
+PY
+python3 - "$W/ef-base" <<'PY'
+import json, sys, zipfile
+from pathlib import Path
+w = Path(sys.argv[1])
+with zipfile.ZipFile(w / 'ef-base.vsix', 'w', zipfile.ZIP_DEFLATED) as z:
+    manifest = '''<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Language="en-US" Id="everforest-dark-base" Version="0.3.0" Publisher="base-themes"/>
+    <DisplayName>Everforest Dark</DisplayName>
+    <Categories>Themes</Categories>
+  </Metadata>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
+  </Assets>
+</PackageManifest>'''
+    z.writestr('extension.vsixmanifest', manifest)
+    z.writestr('[Content_Types].xml', '<Types xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"><Default Extension="json" ContentType="application/json"/><Default Extension="vsixmanifest" ContentType="text/xml"/></Types>')
+    for p in sorted(w.rglob('*')):
+        if p.is_file() and p.name != 'ef-base.vsix':
+            z.write(p, f'extension/{p.relative_to(w)}')
+PY
+"$CODE" --user-data-dir="$W/profile" --extensions-dir="$W/ext" --install-extension="$W/ef-base/ef-base.vsix"
 "$CODE" --user-data-dir="$W/profile" --extensions-dir="$W/ext" --install-extension="$VSIX"
 ls "$W/ext"
 cp -r ~/.vscode/extensions/llvm-vs-code-extensions.vscode-clangd-0.6.0 "$W/ext/" 2>/dev/null || true

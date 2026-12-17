@@ -26,6 +26,16 @@
   "semanticHighlighting": true,
   "textMateExtra": [
     {
+      "name": "[C/C++] Built-in Primitive Types (Enhanced)",
+      "scope": [
+        "source.cpp storage.type.built-in.primitive.cpp",
+        "source.cpp storage.type.primitive.cpp",
+        "source.c storage.type.built-in.primitive.cpp",
+        "source.c storage.type.primitive.cpp"
+      ],
+      "settings": { "foreground": "#267F99" }
+    },
+    {
       "name": "Operators Dimmed (Enhanced)",
       "scope": "keyword.operator",
       "settings": { "foreground": "#767676" }

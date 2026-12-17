@@ -10,6 +10,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def merge_theme(dst: dict, src: dict) -> dict:
+    """VS Code include 语义：tokenColors 数组追加（后者覆盖前者），dict 类深合并，其余覆盖。"""
+    out = json.loads(json.dumps(dst))  # 深拷贝
+    for k, v in src.items():
+        if k in ('colors', 'semanticTokenColors') and isinstance(v, dict):
+            out[k] = {**out.get(k, {}), **v}
+        elif k == 'tokenColors' and isinstance(v, list):
+            out[k] = out.get(k, []) + v
+        else:
+            out[k] = v
+    return out
+
+
 def load_jsonc(path: Path):
     s = path.read_text()
     try:
@@ -32,10 +45,10 @@ def main() -> int:
             errors.append(f"{pf.name}: 槽位键集合不符 缺失={sorted(styled_keys - have)} 多余={sorted(have - styled_keys)}")
             continue
         if 'baseChain' in p:
-            # include 链底座（如 Light Modern → Light+ → Light VS）：按顺序合并，后者覆盖前者
+            # include 链底座（如 Light Modern → Light+ → Light VS）：按顺序叠加合并，后者覆盖前者
             base = {}
             for bf in p['baseChain']:
-                base.update(load_jsonc(ROOT / 'sources' / bf))
+                base = merge_theme(base, load_jsonc(ROOT / 'sources' / bf))
             base.pop('include', None)  # 链已在构建期解析，防止 VS Code 找不到被 include 的文件
         else:
             base = load_jsonc(ROOT / 'sources' / p['base'])
