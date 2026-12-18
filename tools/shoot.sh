@@ -102,7 +102,7 @@ print(f'{len(reg)} 个扩展已登记')
 PY
 
 echo '== 2. 启动 Xvfb + 安装 playwright-core =='
-Xvfb :$DISPLAY_NUM -screen 0 1920x1200x24 &
+Xvfb :$DISPLAY_NUM -screen 0 1920x1400x24 &
 XVFB_PID=$!
 sleep 2
 cd "$W/shooter" && npm init -y >/dev/null 2>&1 && npm i playwright-core --no-audit --no-fund >/dev/null 2>&1
@@ -125,7 +125,7 @@ shoot() {  # $1=主题标签  $2=输出文件  $3=调试端口  $4=探针标识�
   "extensions.autoCheckUpdates": false,
   "telemetry.telemetryLevel": "off",
   "editor.fontFamily": "'Cascadia Mono', 'Cascadia Code', monospace",
-  "editor.fontSize": 13,
+  "editor.fontSize": 16,
   "editor.lineHeight": 1.45,
   "editor.minimap.enabled": false,
   "chat.disableAIFeatures": true,
@@ -141,6 +141,8 @@ EOF
   sleep 10
   NODE_PATH="$W/shooter/node_modules" node "$ROOT/tools/cdp-shot.js" \
     "http://127.0.0.1:$PORT" "$OUT" 15000 "$KIDLE" "$PROBE"
+  # 裁掉右侧残留的空编辑器组/副边栏（约 1440→1148）
+  convert "$OUT" -crop 1148x900+0+0 +repage "$OUT" 2>/dev/null || true
   sleep 2
 }
 

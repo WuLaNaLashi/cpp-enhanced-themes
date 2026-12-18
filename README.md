@@ -26,6 +26,12 @@
 
 ![Everforest 原版 vs 增强](docs/images/compare-everforest.png)
 
+**Cpp-Enhanced-Light**（亮色）
+
+官方的浅色是个人用过最舒服的浅色——本项目在其基础上叠加 C++ 语义增强。
+
+![Light 原版 vs 增强](docs/images/compare-light.png)
+
 ## 设计原则
 
 - **语义优先**：颜色表达代码角色，不追求 token 类型的穷举区分
